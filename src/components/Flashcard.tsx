@@ -3,7 +3,7 @@ import { useState } from 'react';
 export function Flashcard({ front, back, hint }: { front: string; back: string; hint?: string }) {
   const [flipped, setFlipped] = useState(false);
   return (
-    <button type="button" className={`flashcard ${flipped ? 'flipped' : ''}`} onClick={() => setFlipped((f) => !f)}>
+    <button type="button" className={`flashcard ${flipped ? 'flipped' : ''}`} onClick={() => setFlipped((f) => !f)} aria-pressed={flipped} aria-label={`Flashcard. ${flipped ? `Resposta: ${back}` : `Pergunta: ${front}. Clique para virar.`}`}>
       <div className="flashcard-inner">
         <div className="flashcard-face flashcard-front">
           <span>{front}</span>

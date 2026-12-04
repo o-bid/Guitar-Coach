@@ -49,8 +49,17 @@ Cada lição tem: objetivos, teoria, termos, exemplo (com tablatura/acorde/escal
 - **Solo Lab (`#/solo`)**: progressões, tom, escala, backing track gerado, arpejo/baixo, escala no braço, prompts de improvisação, metrônomo, timer.
 - **Repertório (`#/repertorio`)**: progressões/músicas simples, acordes, diagramas, transposição, capo, playback, metrônomo.
 - **Afinador (`#/afinador`)**: afinador cromático por microfone, nota, frequência, cents, alvos por corda, referência sonora. Precisa permitir microfone.
-- **Progresso (`#/progresso`)**: XP, streak, lições, quizzes, histórico, conquistas, por módulo, zerar progresso.
+- **Progresso (`#/progresso`)**: XP, streak, lições, quizzes, histórico, conquistas, por módulo, gráfico de 7 dias, exportar/restaurar backup JSON, zerar progresso.
+- **Flashcards (`#/flashcards`)**: revisão ativa, filtros, busca, embaralhar, termos, notas, intervalos, escalas, acordes e técnica.
 - **Configurações (`#/configuracoes`)**: afinação, capo, casas, canhoto, tema, meta diária, BPM, reset.
+
+### Experiência profissional
+- Layout responsivo e menu sanduíche em mobile com drawer, overlay, `Esc`, focus trap, `inert`, `aria-*`, foco restaurado e scroll lock.
+- Busca rápida global com `Ctrl+K` / `Cmd+K`, navegação por teclado, resultados em lições/escalas/acordes/progressões/rotinas/repertório.
+- `Ctrl+K` abre busca; `Esc` fecha; setas navegam; `Enter` abre.
+- `aria-current`, `aria-live`, `aria-label`, focus-visible, `prefers-reduced-motion`, print, safe-area.
+- Notificações toast; `ErrorBoundary`; títulos de página dinâmicos; página não encontrada; `noscript`.
+- PWA: `manifest.webmanifest`, ícones e service worker offline básico.
 
 ### Áudio sem arquivos externos
 `src/audio/AudioEngine.ts` gera som de corda com **Karplus-Strong**, acordes, escalas, tablatura, cliques de metrônomo, trilhas harmônicas e referências. `src/audio/pitchDetection.ts` detecta pitch por autocorrelação para o afinador.
@@ -66,8 +75,8 @@ Estandard EADGBE, meio tom abaixo, um tom abaixo, Drop D, Drop C, DADGAD, Open G
 ```
 src/
   audio/        AudioEngine + pitchDetection
-  components/   Fretboard, ChordDiagram, Metronome, Tuner, Quiz, etc.
-  data/         curriculum, progressions, routines, songs
+  components/   Fretboard, ChordDiagram, Metronome, Tuner, Quiz, CommandPalette, Toast, etc.
+  data/         curriculum, progressions, routines, songs, flashcards
   music/        notes, scales, harmony, chords, tunings, fretboard
   pages/        rotas
   state/        progress/settings + hooks

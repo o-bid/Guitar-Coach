@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 
 export function currentRoute(): string {
   const hash = window.location.hash.replace(/^#/, '');
@@ -20,14 +20,25 @@ export function useRoute(): string {
   return route;
 }
 
-export function Link({ to, children, className, title }: { to: string; children: ReactNode; className?: string; title?: string }) {
+export type LinkProps = {
+  to: string;
+  children: ReactNode;
+  className?: string;
+  title?: string;
+  ariaCurrent?: 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false';
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
+};
+
+export function Link({ to, children, className, title, ariaCurrent, onClick }: LinkProps) {
   return (
     <a
       href={to.startsWith('#') ? to : `#${to}`}
       className={className}
       title={title}
-      onClick={(e) => {
-        e.preventDefault();
+      aria-current={ariaCurrent}
+      onClick={(event) => {
+        event.preventDefault();
+        onClick?.(event);
         navigate(to);
       }}
     >

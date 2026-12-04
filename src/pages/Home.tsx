@@ -5,9 +5,11 @@ import { useProgress } from '../state/useProgress';
 
 export function Home() {
   const { progress } = useProgress();
-  const total = getAllLessons().length;
+  const lessons = getAllLessons();
+  const total = lessons.length;
   const completed = Object.keys(progress.completedLessons).length;
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+  const nextLesson = lessons.find((lesson) => !progress.completedLessons[lesson.id]);
 
   return (
     <div className="page">
@@ -38,6 +40,19 @@ export function Home() {
           <small>pratique diariamente</small>
         </div>
       </section>
+
+      {nextLesson && (
+        <section className="card next-lesson">
+          <div>
+            <span className="tag">Continue estudando</span>
+            <h2>{nextLesson.title}</h2>
+            <p>{nextLesson.summary}</p>
+          </div>
+          <Link to={`/curso/${nextLesson.moduleId}/${nextLesson.id}`} className="btn primary">
+            Continuar lição
+          </Link>
+        </section>
+      )}
 
       <section>
         <h2>Caminho didático</h2>

@@ -7,6 +7,7 @@ import { scaleById, scaleNotesInOctaves } from '../music/scales';
 import { ChordDiagram } from '../components/ChordDiagram';
 import { Quiz } from '../components/Quiz';
 import { TabView } from '../components/TabView';
+import { useToast } from '../components/Toast';
 import { useProgress } from '../state/useProgress';
 import { useSettings } from '../state/useSettings';
 
@@ -14,6 +15,7 @@ export function LessonPage({ moduleId, lessonId }: { moduleId: string; lessonId:
   const found = findLessonById(lessonId);
   const { progress, complete } = useProgress();
   const { settings } = useSettings();
+  const { toast } = useToast();
   if (!found || found.module.id !== moduleId) {
     return <div className="page"><h1>Lição não encontrada</h1><Link to={`/curso/${moduleId}`}>Voltar ao módulo</Link></div>;
   }
@@ -101,12 +103,12 @@ export function LessonPage({ moduleId, lessonId }: { moduleId: string; lessonId:
       {lesson.quiz.length > 0 && (
         <section>
           <h2>Quiz</h2>
-          <Quiz questions={lesson.quiz} onComplete={(score, total) => complete(lesson.id, lesson.xp, total === 0 ? 0 : Math.round((score / total) * 100))} />
+          <Quiz questions={lesson.quiz} onComplete={(score, total) => { complete(lesson.id, lesson.xp, total === 0 ? 0 : Math.round((score / total) * 100)); toast('Quiz concluído', { message: `${score}/${total} acertos`, kind: 'success' }); }} />
         </section>
       )}
 
       <section className="row-between">
-        <button className={`btn ${done ? 'success' : 'primary'}`} onClick={() => complete(lesson.id, lesson.xp)}>{done ? 'Concluída ✓' : 'Marcar como concluída'}</button>
+        <button className={`btn ${done ? 'success' : 'primary'}`} onClick={() => { complete(lesson.id, lesson.xp); toast('Lição concluída', { message: lesson.title, kind: 'success' }); }}>{done ? 'Concluída ✓' : 'Marcar como concluída'}</button>
         <div className="button-row">
           {prev && <Link to={`/curso/${prev.moduleId}/${prev.id}`} className="btn">← Anterior</Link>}
           {next && <Link to={`/curso/${next.moduleId}/${next.id}`} className="btn">Próxima →</Link>}

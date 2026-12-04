@@ -1,3 +1,4 @@
+import { useToast } from '../components/Toast';
 import { TUNINGS } from '../music/tunings';
 import { useProgress } from '../state/useProgress';
 import { useSettings } from '../state/useSettings';
@@ -5,6 +6,7 @@ import { useSettings } from '../state/useSettings';
 export function SettingsPage() {
   const { settings, update, reset } = useSettings();
   const { reset: resetProgress } = useProgress();
+  const { toast } = useToast();
 
   return (
     <div className="page">
@@ -49,8 +51,8 @@ export function SettingsPage() {
       <section className="card danger-zone">
         <h2>Dados</h2>
         <div className="button-row">
-          <button className="btn" onClick={reset}>Resetar configurações</button>
-          <button className="btn danger" onClick={() => { if (confirm('Zerar progresso?')) resetProgress(); }}>Zerar progresso</button>
+          <button className="btn" onClick={() => { reset(); toast('Configurações resetadas', { kind: 'success' }); }}>Resetar configurações</button>
+          <button className="btn danger" onClick={() => { if (confirm('Zerar progresso?')) { resetProgress(); toast('Progresso zerado', { kind: 'warning' }); } }}>Zerar progresso</button>
         </div>
         <p className="muted">Dados ficam no seu navegador (localStorage). Nada é enviado a servidores.</p>
       </section>

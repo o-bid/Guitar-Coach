@@ -1,6 +1,7 @@
 import { Link } from '../router';
 import { Metronome } from '../components/Metronome';
 import { PracticeTimer } from '../components/PracticeTimer';
+import { useToast } from '../components/Toast';
 import { ROUTINES } from '../data/routines';
 import { useProgress } from '../state/useProgress';
 import { useSettings } from '../state/useSettings';
@@ -8,6 +9,7 @@ import { useSettings } from '../state/useSettings';
 export function Practice() {
   const { progress, practice } = useProgress();
   const { settings } = useSettings();
+  const { toast } = useToast();
   const todayMin = progress.practiceLog.filter((l) => l.date === new Date().toISOString().slice(0, 10)).reduce((s, l) => s + l.minutes, 0);
 
   return (
@@ -16,7 +18,7 @@ export function Practice() {
       <p>Meta diária: <strong>{todayMin}/{settings.dailyGoalMin}</strong> min. Pratique devagar, com metrônomo, e registre.</p>
 
       <section className="grid two">
-        <PracticeTimer focus="Prática livre" onComplete={(minutes, focus, notes) => practice(minutes, focus, notes)} />
+        <PracticeTimer focus="Prática livre" onComplete={(minutes, focus, notes) => { practice(minutes, focus, notes); toast('Prática registrada', { message: `${minutes} min · ${focus}`, kind: 'success' }); }} />
         <Metronome initialBpm={settings.metronomeBpm} />
       </section>
 
